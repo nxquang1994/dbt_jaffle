@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Debezium CDC events and daily customer exports"
+    loaded_at_field: ingested_at
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+
+    tables:
+      - name: orders_events
+        description: "One row per CDC event on orders"
+        columns:
+          - name: event_id
+            tests: [not_null]
+          - name: lsn
+            description: "Log position. Higher = newer change"
+          - name: op
+            tests:
+              - accepted_values:
+                  values: ['c', 'u', 'd', 'r']
+
+      - name: payments_events
+        columns:
+          - name: event_id
+            tests: [not_null]
+
+      - name: customers
+        freshness: null    # daily export, no ingested_at

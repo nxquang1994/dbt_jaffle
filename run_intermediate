@@ -1,0 +1,16 @@
+[0m16:44:05  Running with dbt=1.12.8
+[0m16:44:05  Registered adapter: duckdb=1.12.0
+[0m16:44:06  Found 4 models, 3 data tests, 3 sources, 531 macros
+[0m16:44:06  
+[0m16:44:06  Concurrency: 4 threads (target='dev')
+[0m16:44:06  
+[0m16:44:06  1 of 2 START sql incremental model intermediate.int_orders_events .............. [RUN]
+[0m16:44:06  2 of 2 START sql incremental model intermediate.int_payments_events ............ [RUN]
+[0m16:44:06  1 of 2 OK created sql incremental model intermediate.int_orders_events ......... [[32mOK 3791[0m in 0.12s]
+[0m16:44:06  2 of 2 OK created sql incremental model intermediate.int_payments_events ....... [[32mOK 3891[0m in 0.12s]
+[0m16:44:06  
+[0m16:44:06  Finished running 2 incremental models in 0 hours 0 minutes and 0.30 seconds (0.30s).
+[0m16:44:06  
+[0m16:44:06  [32mCompleted successfully[0m
+[0m16:44:06  
+[0m16:44:06  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
