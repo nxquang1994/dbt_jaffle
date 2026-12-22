@@ -21,3 +21,6 @@ models:
     intermediate:
       +materialized: incremental
       +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

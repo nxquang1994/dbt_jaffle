@@ -3,3 +3,4 @@ logs
 target
 .DS_Store
 .user.yml
+dbt_internal_packages/

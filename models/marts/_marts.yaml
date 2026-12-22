@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: dim_customers_history
+    description: "One row per customer version, with PII hashed or masked"
+    columns:
+      - name: customer_id
+        data_tests: [not_null]
+      - name: email_hash
+        description: "Salted SHA-256 of the email"
