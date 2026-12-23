@@ -1,0 +1,105 @@
+02:00:03  Running with dbt=1.12.8
+02:00:03  Registered adapter: duckdb=1.12.0
+02:00:03  Unable to do partial parsing because config vars, config profile, or config target have changed
+02:00:04  [WARNING][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `accepted_values` defined on
+'raw_orders_events' in package 'jaffle_shop' (models/staging/_sources.yaml).
+Arguments to generic tests should be nested under the `arguments` property.
+02:00:04  Found 11 models, 22 data tests, 1 seed, 1 snapshot, 3 sources, 532 macros
+02:00:04  
+02:00:04  Concurrency: 4 threads (target='dev')
+02:00:04  
+02:00:04  1 of 35 START sql view model staging.stg_customers ............................. [RUN]
+02:00:04  2 of 35 START seed file seeds.finance_daily_revenue ............................ [RUN]
+02:00:04  3 of 35 START test source_accepted_values_raw_orders_events_op__c__u__d__r ..... [RUN]
+02:00:04  4 of 35 START test source_not_null_raw_orders_events_event_id .................. [RUN]
+02:00:04  3 of 35 PASS source_accepted_values_raw_orders_events_op__c__u__d__r ........... [PASS in 0.07s]
+02:00:04  4 of 35 PASS source_not_null_raw_orders_events_event_id ........................ [PASS in 0.07s]
+02:00:04  5 of 35 START test source_not_null_raw_payments_events_event_id ................ [RUN]
+02:00:04  6 of 35 START sql view model staging.stg_orders_events ......................... [RUN]
+02:00:04  2 of 35 OK loaded seed file seeds.finance_daily_revenue ........................ [INSERT 31 in 0.10s]
+02:00:04  1 of 35 OK created sql view model staging.stg_customers ........................ [OK in 0.10s]
+02:00:04  7 of 35 START test not_null_stg_customers_customer_id .......................... [RUN]
+02:00:04  8 of 35 START test unique_stg_customers_customer_id ............................ [RUN]
+02:00:04  5 of 35 PASS source_not_null_raw_payments_events_event_id ...................... [PASS in 0.03s]
+02:00:04  9 of 35 START sql view model staging.stg_payments_events ....................... [RUN]
+02:00:04  6 of 35 OK created sql view model staging.stg_orders_events .................... [OK in 0.05s]
+02:00:04  7 of 35 PASS not_null_stg_customers_customer_id ................................ [PASS in 0.03s]
+02:00:04  8 of 35 PASS unique_stg_customers_customer_id .................................. [PASS in 0.03s]
+02:00:04  10 of 35 START sql incremental model intermediate.int_orders_events ............ [RUN]
+02:00:04  11 of 35 START snapshot snapshots.customers_snapshot ........................... [RUN]
+02:00:05  9 of 35 OK created sql view model staging.stg_payments_events .................. [OK in 0.08s]
+02:00:05  12 of 35 START sql incremental model intermediate.int_payments_events .......... [RUN]
+02:00:05  10 of 35 OK created sql incremental model intermediate.int_orders_events ....... [OK 5557 in 0.14s]
+02:00:05  13 of 35 START sql incremental model intermediate.int_orders_current ........... [RUN]
+02:00:05  12 of 35 OK created sql incremental model intermediate.int_payments_events ..... [OK 3036 in 0.06s]
+02:00:05  14 of 35 START sql incremental model intermediate.int_payments_current ......... [RUN]
+02:00:05  11 of 35 OK snapshotted snapshots.customers_snapshot ........................... [OK 15 in 0.15s]
+02:00:05  15 of 35 START sql table model marts.dim_customers_history ..................... [RUN]
+02:00:05  14 of 35 OK created sql incremental model intermediate.int_payments_current .... [OK 1568 in 0.06s]
+02:00:05  13 of 35 OK created sql incremental model intermediate.int_orders_current ...... [OK 2368 in 0.06s]
+02:00:05  16 of 35 START test accepted_values_int_payments_current_status__pending__success__failed  [RUN]
+02:00:05  17 of 35 START test not_null_int_payments_current_payment_id ................... [RUN]
+02:00:05  18 of 35 START test unique_int_payments_current_payment_id ..................... [RUN]
+02:00:05  15 of 35 OK created sql table model marts.dim_customers_history ................ [OK 515 in 0.07s]
+02:00:05  19 of 35 START test accepted_values_int_orders_current_status__placed__shipped__completed__return_pending__returned  [RUN]
+02:00:05  17 of 35 PASS not_null_int_payments_current_payment_id ......................... [PASS in 0.03s]
+02:00:05  16 of 35 PASS accepted_values_int_payments_current_status__pending__success__failed  [PASS in 0.03s]
+02:00:05  20 of 35 START test not_null_int_orders_current_order_id ....................... [RUN]
+02:00:05  18 of 35 PASS unique_int_payments_current_payment_id ........................... [PASS in 0.03s]
+02:00:05  21 of 35 START test relationships_int_orders_current_user_id__customer_id__ref_stg_customers_  [RUN]
+02:00:05  22 of 35 START test relationships_int_payments_current_order_id__order_id__ref_int_orders_current_  [RUN]
+02:00:05  19 of 35 PASS accepted_values_int_orders_current_status__placed__shipped__completed__return_pending__returned  [PASS in 0.03s]
+02:00:05  23 of 35 START test unique_int_orders_current_order_id ......................... [RUN]
+02:00:05  20 of 35 PASS not_null_int_orders_current_order_id ............................. [PASS in 0.03s]
+02:00:05  24 of 35 START test not_null_dim_customers_history_customer_id ................. [RUN]
+02:00:05  22 of 35 PASS relationships_int_payments_current_order_id__order_id__ref_int_orders_current_  [PASS in 0.03s]
+02:00:05  21 of 35 WARN 3 relationships_int_orders_current_user_id__customer_id__ref_stg_customers_  [WARN 3 in 0.03s]
+02:00:05  23 of 35 PASS unique_int_orders_current_order_id ............................... [PASS in 0.02s]
+02:00:05  25 of 35 START sql table model intermediate.int_payments_enriched .............. [RUN]
+02:00:05  24 of 35 PASS not_null_dim_customers_history_customer_id ....................... [PASS in 0.01s]
+02:00:05  25 of 35 OK created sql table model intermediate.int_payments_enriched ......... [OK 3633 in 0.02s]
+02:00:05  26 of 35 START test not_null_int_payments_enriched_payment_id .................. [RUN]
+02:00:05  27 of 35 START test unique_int_payments_enriched_payment_id .................... [RUN]
+02:00:05  26 of 35 PASS not_null_int_payments_enriched_payment_id ........................ [PASS in 0.02s]
+02:00:05  27 of 35 PASS unique_int_payments_enriched_payment_id .......................... [PASS in 0.02s]
+02:00:05  28 of 35 START sql table model marts.fact_daily_revenue ........................ [RUN]
+02:00:05  28 of 35 OK created sql table model marts.fact_daily_revenue ................... [OK 120 in 0.02s]
+02:00:05  29 of 35 START test assert_fact_daily_revenue_unique_grain ..................... [RUN]
+02:00:05  30 of 35 START test not_null_fact_daily_revenue_amount ......................... [RUN]
+02:00:05  31 of 35 START test not_null_fact_daily_revenue_order_date ..................... [RUN]
+02:00:05  32 of 35 START test not_null_fact_daily_revenue_payment_method ................. [RUN]
+02:00:05  32 of 35 PASS not_null_fact_daily_revenue_payment_method ....................... [PASS in 0.02s]
+02:00:05  30 of 35 PASS not_null_fact_daily_revenue_amount ............................... [PASS in 0.02s]
+02:00:05  31 of 35 PASS not_null_fact_daily_revenue_order_date ........................... [PASS in 0.02s]
+02:00:05  29 of 35 PASS assert_fact_daily_revenue_unique_grain ........................... [PASS in 0.03s]
+02:00:05  33 of 35 START sql view model marts.finance_reconciliation ..................... [RUN]
+02:00:05  33 of 35 OK created sql view model marts.finance_reconciliation ................ [OK in 0.01s]
+02:00:05  34 of 35 START test assert_revenue_matches_finance ............................. [RUN]
+02:00:05  35 of 35 START test warn_revenue_known_gap ..................................... [RUN]
+02:00:05  35 of 35 WARN 4 warn_revenue_known_gap ......................................... [WARN 4 in 0.01s]
+02:00:05  34 of 35 PASS assert_revenue_matches_finance ................................... [PASS in 0.01s]
+02:00:05  
+02:00:05  Finished running 4 incremental models, 1 seed, 1 snapshot, 3 table models, 22 data tests, 4 view models in 0 hours 0 minutes and 0.76 seconds (0.76s).
+02:00:05  
+02:00:05  Completed with 2 warnings:
+02:00:05  
+02:00:05  [WARNING]: in test relationships_int_orders_current_user_id__customer_id__ref_stg_customers_ (models/intermediate/_intermediate.yaml)
+02:00:05  [WARNING]: Got 3 results, configured to warn if != 0
+02:00:05  
+02:00:05    compiled code at target/compiled/jaffle_shop/models/intermediate/_intermediate.yaml/relationships_int_orders_curre_094acec0d999e97dcabfe7b3023563d4.sql
+02:00:05  
+02:00:05  [WARNING]: in test warn_revenue_known_gap (tests/warn_revenue_known_gap.sql)
+02:00:05  [WARNING]: Got 4 results, configured to warn if != 0
+02:00:05  
+02:00:05    compiled code at target/compiled/jaffle_shop/tests/warn_revenue_known_gap.sql
+02:00:05  
+02:00:05  Done. PASS=33 WARN=2 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=35
+02:00:05  [WARNING][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.

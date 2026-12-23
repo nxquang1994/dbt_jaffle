@@ -24,3 +24,12 @@ models:
     marts:
       +materialized: table
       +schema: marts
+
+
+seeds:
+  jaffle_shop:
+    +schema: seeds
+    finance_daily_revenue:
+      +column_types:
+        order_date: date
+        amount: decimal(18,2)

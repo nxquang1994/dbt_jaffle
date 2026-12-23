@@ -1,0 +1,88 @@
+01:55:56  Running with dbt=1.12.8
+01:55:56  Registered adapter: duckdb=1.12.0
+01:55:56  Found 11 models, 20 data tests, 1 seed, 1 snapshot, 3 sources, 532 macros
+01:55:56  
+01:55:56  Concurrency: 4 threads (target='dev')
+01:55:56  
+01:55:57  1 of 33 START sql view model staging.stg_customers ............................. [RUN]
+01:55:57  2 of 33 START seed file seeds.finance_daily_revenue ............................ [RUN]
+01:55:57  3 of 33 START test source_accepted_values_raw_orders_events_op__c__u__d__r ..... [RUN]
+01:55:57  4 of 33 START test source_not_null_raw_orders_events_event_id .................. [RUN]
+01:55:57  4 of 33 PASS source_not_null_raw_orders_events_event_id ........................ [PASS in 0.09s]
+01:55:57  5 of 33 START test source_not_null_raw_payments_events_event_id ................ [RUN]
+01:55:57  3 of 33 PASS source_accepted_values_raw_orders_events_op__c__u__d__r ........... [PASS in 0.09s]
+01:55:57  6 of 33 START sql view model staging.stg_orders_events ......................... [RUN]
+01:55:57  5 of 33 PASS source_not_null_raw_payments_events_event_id ...................... [PASS in 0.03s]
+01:55:57  1 of 33 OK created sql view model staging.stg_customers ........................ [OK in 0.12s]
+01:55:57  7 of 33 START sql view model staging.stg_payments_events ....................... [RUN]
+01:55:57  8 of 33 START test not_null_stg_customers_customer_id .......................... [RUN]
+01:55:57  2 of 33 OK loaded seed file seeds.finance_daily_revenue ........................ [CREATE 31 in 0.14s]
+01:55:57  9 of 33 START test unique_stg_customers_customer_id ............................ [RUN]
+01:55:57  6 of 33 OK created sql view model staging.stg_orders_events .................... [OK in 0.05s]
+01:55:57  10 of 33 START sql incremental model intermediate.int_orders_events ............ [RUN]
+01:55:57  8 of 33 PASS not_null_stg_customers_customer_id ................................ [PASS in 0.03s]
+01:55:57  9 of 33 PASS unique_stg_customers_customer_id .................................. [PASS in 0.06s]
+01:55:57  7 of 33 OK created sql view model staging.stg_payments_events .................. [OK in 0.08s]
+01:55:57  11 of 33 START snapshot snapshots.customers_snapshot ........................... [RUN]
+01:55:57  12 of 33 START sql incremental model intermediate.int_payments_events .......... [RUN]
+01:55:57  10 of 33 OK created sql incremental model intermediate.int_orders_events ....... [OK 3791 in 0.13s]
+01:55:57  13 of 33 START sql incremental model intermediate.int_orders_current ........... [RUN]
+01:55:57  12 of 33 OK created sql incremental model intermediate.int_payments_events ..... [OK 3891 in 0.08s]
+01:55:57  14 of 33 START sql incremental model intermediate.int_payments_current ......... [RUN]
+01:55:57  11 of 33 OK snapshotted snapshots.customers_snapshot ........................... [OK 0 in 0.12s]
+01:55:57  15 of 33 START sql table model marts.dim_customers_history ..................... [RUN]
+01:55:57  14 of 33 OK created sql incremental model intermediate.int_payments_current .... [OK 2073 in 0.06s]
+01:55:57  13 of 33 OK created sql incremental model intermediate.int_orders_current ...... [OK 1774 in 0.07s]
+01:55:57  16 of 33 START test accepted_values_int_payments_current_status__pending__success__failed  [RUN]
+01:55:57  17 of 33 START test not_null_int_payments_current_payment_id ................... [RUN]
+01:55:57  18 of 33 START test unique_int_payments_current_payment_id ..................... [RUN]
+01:55:57  17 of 33 PASS not_null_int_payments_current_payment_id ......................... [PASS in 0.03s]
+01:55:57  16 of 33 PASS accepted_values_int_payments_current_status__pending__success__failed  [PASS in 0.03s]
+01:55:57  19 of 33 START test accepted_values_int_orders_current_status__placed__shipped__completed__return_pending__returned  [RUN]
+01:55:57  18 of 33 PASS unique_int_payments_current_payment_id ........................... [PASS in 0.03s]
+01:55:57  20 of 33 START test not_null_int_orders_current_order_id ....................... [RUN]
+01:55:57  21 of 33 START test relationships_int_orders_current_user_id__customer_id__ref_stg_customers_  [RUN]
+01:55:57  15 of 33 OK created sql table model marts.dim_customers_history ................ [OK 500 in 0.08s]
+01:55:57  22 of 33 START test relationships_int_payments_current_order_id__order_id__ref_int_orders_current_  [RUN]
+01:55:57  19 of 33 PASS accepted_values_int_orders_current_status__placed__shipped__completed__return_pending__returned  [PASS in 0.05s]
+01:55:57  20 of 33 PASS not_null_int_orders_current_order_id ............................. [PASS in 0.05s]
+01:55:57  23 of 33 START test unique_int_orders_current_order_id ......................... [RUN]
+01:55:57  21 of 33 WARN 2 relationships_int_orders_current_user_id__customer_id__ref_stg_customers_  [WARN 2 in 0.03s]
+01:55:57  24 of 33 START test not_null_dim_customers_history_customer_id ................. [RUN]
+01:55:57  22 of 33 WARN 3 relationships_int_payments_current_order_id__order_id__ref_int_orders_current_  [WARN 3 in 0.03s]
+01:55:57  23 of 33 PASS unique_int_orders_current_order_id ............................... [PASS in 0.02s]
+01:55:57  24 of 33 PASS not_null_dim_customers_history_customer_id ....................... [PASS in 0.01s]
+01:55:57  25 of 33 START sql table model intermediate.int_payments_enriched .............. [RUN]
+01:55:57  25 of 33 OK created sql table model intermediate.int_payments_enriched ......... [OK 2073 in 0.02s]
+01:55:57  26 of 33 START test not_null_int_payments_enriched_payment_id .................. [RUN]
+01:55:57  27 of 33 START test unique_int_payments_enriched_payment_id .................... [RUN]
+01:55:57  26 of 33 PASS not_null_int_payments_enriched_payment_id ........................ [PASS in 0.02s]
+01:55:57  27 of 33 PASS unique_int_payments_enriched_payment_id .......................... [PASS in 0.02s]
+01:55:57  28 of 33 START sql table model marts.fact_daily_revenue ........................ [RUN]
+01:55:57  28 of 33 OK created sql table model marts.fact_daily_revenue ................... [OK 105 in 0.02s]
+01:55:57  29 of 33 START test assert_fact_daily_revenue_unique_grain ..................... [RUN]
+01:55:57  30 of 33 START test not_null_fact_daily_revenue_amount ......................... [RUN]
+01:55:57  31 of 33 START test not_null_fact_daily_revenue_order_date ..................... [RUN]
+01:55:57  32 of 33 START test not_null_fact_daily_revenue_payment_method ................. [RUN]
+01:55:57  32 of 33 PASS not_null_fact_daily_revenue_payment_method ....................... [PASS in 0.02s]
+01:55:57  31 of 33 PASS not_null_fact_daily_revenue_order_date ........................... [PASS in 0.03s]
+01:55:57  30 of 33 PASS not_null_fact_daily_revenue_amount ............................... [PASS in 0.03s]
+01:55:57  29 of 33 PASS assert_fact_daily_revenue_unique_grain ........................... [PASS in 0.03s]
+01:55:57  33 of 33 START sql view model marts.finance_reconciliation ..................... [RUN]
+01:55:57  33 of 33 OK created sql view model marts.finance_reconciliation ................ [OK in 0.01s]
+01:55:57  
+01:55:57  Finished running 4 incremental models, 1 seed, 1 snapshot, 3 table models, 20 data tests, 4 view models in 0 hours 0 minutes and 0.77 seconds (0.77s).
+01:55:57  
+01:55:57  Completed with 2 warnings:
+01:55:57  
+01:55:57  [WARNING]: in test relationships_int_orders_current_user_id__customer_id__ref_stg_customers_ (models/intermediate/_intermediate.yaml)
+01:55:57  [WARNING]: Got 2 results, configured to warn if != 0
+01:55:57  
+01:55:57    compiled code at target/compiled/jaffle_shop/models/intermediate/_intermediate.yaml/relationships_int_orders_curre_094acec0d999e97dcabfe7b3023563d4.sql
+01:55:57  
+01:55:57  [WARNING]: in test relationships_int_payments_current_order_id__order_id__ref_int_orders_current_ (models/intermediate/_intermediate.yaml)
+01:55:57  [WARNING]: Got 3 results, configured to warn if != 0
+01:55:57  
+01:55:57    compiled code at target/compiled/jaffle_shop/models/intermediate/_intermediate.yaml/relationships_int_payments_cur_e04ade41170e76e44148e310a149b088.sql
+01:55:57  
+01:55:57  Done. PASS=31 WARN=2 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=33

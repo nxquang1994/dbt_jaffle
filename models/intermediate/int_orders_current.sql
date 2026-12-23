@@ -31,3 +31,4 @@ from latest l
 left join {{ this }} cur on cur.order_id = l.order_id
 where cur.order_id is null or l.lsn > cur.lsn
 {% endif %}
+    
