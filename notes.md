@@ -22,7 +22,12 @@ dbt build --select int_orders_current+ --full-refresh>
 ### env var config
 export PII_SALT=<my_salt_to_hash    
 
-
+### DuckDB sql inline command
 tail -3 docs/build_batch_1.txt
 duckdb jaffle_shop.duckdb -c "select count(*) from snapshots.customers_snapshot"
 grep SCHEMA scripts/load_batch.py
+
+
+duckdb jaffle_shop.duckdb <<'SQL'
+attach '../jaffle_shop_incremental.duckdb' as inc (read_only);
+
