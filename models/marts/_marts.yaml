@@ -8,3 +8,13 @@ models:
         data_tests: [not_null]
       - name: email_hash
         description: "Salted SHA-256 of the email"
+
+  - name: fact_daily_revenue
+    description: "Daily revenue by order date (UTC) and payment method, using Finance's rules"
+    columns:
+      - name: order_date
+        data_tests: [not_null]
+      - name: payment_method
+        data_tests: [not_null]
+      - name: amount
+        data_tests: [not_null]

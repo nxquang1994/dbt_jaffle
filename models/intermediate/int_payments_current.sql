@@ -25,6 +25,7 @@ select
     l.op = 'd'     as is_deleted,
     l.lsn,
     l.source_ts    as payment_time,
+    l.status,
     l.updated_at,   
     l._loaded_at
 from latest l
